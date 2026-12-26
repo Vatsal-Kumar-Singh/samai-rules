@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "updated": "2026-12-26",
+  "_note": "View IDs seen on a real phone on 2026-12-26: Instagram 460.0.0.45.74, YouTube 21.51.370, Android 16. YouTube exposes no title or channel IDs in the Shorts player, so Shorts are recognised by hashed labels inside pagerViewIds. After an app update, re-check with the 'Log screen layout IDs' switch and `adb logcat -s ReelBlocker`. Any one ID in a list is enough, so the extra IDs are backups for versions that rename one. Short IDs are expanded to '<package>:id/<name>'.",
+  "linkSources": [
+    "com.whatsapp",
+    "com.whatsapp.w4b"
+  ],
+  "paymentApps": [
+    "net.one97.paytm",
+    "com.google.android.apps.nbu.paisa.user",
+    "com.phonepe.app",
+    "in.org.npci.upiapp"
+  ],
+  "ignoredForegroundPackages": [
+    "android",
+    "com.android.systemui",
+    "com.android.intentresolver"
+  ],
+  "apps": {
+    "com.instagram.android": {
+      "label": "Instagram",
+      "viewer": {
+        "viewIds": [
+          "clips_viewer_view_pager",
+          "clips_viewer_container",
+          "root_clips_layout",
+          "clips_viewer_action_bar",
+          "clips_swipe_refresh_container"
+        ],
+        "descriptions": []
+      },
+      "dmThread": {
+        "viewIds": [
+          "row_thread_composer_edittext",
+          "message_composer_bar",
+          "direct_thread_header",
+          "message_list_refresh_container",
+          "thread_view_root"
+        ],
+        "descriptions": []
+      },
+      "pagerViewIds": ["clips_viewer_view_pager", "clips_swipe_refresh_container", "clips_viewer_container"],
+      "reelKeyViewIds": ["clips_author_username", "clips_caption_component"]
+    },
+    "com.google.android.youtube": {
+      "label": "YouTube",
+      "backReturnsToSource": true,
+      "viewer": {
+        "viewIds": [
+          "reel_recycler",
+          "reel_player_page_container",
+          "reel_watch_fragment_root",
+          "reel_watch_player"
+        ],
+        "descriptions": []
+      },
+      "dmThread": {
+        "viewIds": [],
+        "descriptions": []
+      },
+      "pagerViewIds": ["reel_recycler", "reel_watch_fragment_root"],
+      "reelKeyViewIds": []
+    }
+  }
+}
