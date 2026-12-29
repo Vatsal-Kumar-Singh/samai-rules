@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updated": "2026-12-26",
   "_note": "View IDs seen on a real phone on 2026-12-26: Instagram 460.0.0.45.74, YouTube 21.51.370, Android 16. YouTube exposes no title or channel IDs in the Shorts player, so Shorts are recognised by hashed labels inside pagerViewIds. After an app update, re-check with the 'Log screen layout IDs' switch and `adb logcat -s ReelBlocker`. Any one ID in a list is enough, so the extra IDs are backups for versions that rename one. Short IDs are expanded to '<package>:id/<name>'.",
   "linkSources": [
@@ -20,6 +20,7 @@
   "apps": {
     "com.instagram.android": {
       "label": "Instagram",
+      "playerIdPrefix": "clips_",
       "viewer": {
         "viewIds": [
           "clips_viewer_view_pager",
@@ -45,6 +46,7 @@
     },
     "com.google.android.youtube": {
       "label": "YouTube",
+      "playerIdPrefix": "reel_",
       "backReturnsToSource": true,
       "viewer": {
         "viewIds": [
